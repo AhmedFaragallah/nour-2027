@@ -1,0 +1,85 @@
+<!doctype html><html lang="ar"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>For Nour • 2027</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#050d20;color:ivory;text-align:center}main{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 0 32px;background:radial-gradient(ellipse at 50% 58%,#315574,#112744 45%,#040b20 88%);isolation:isolate}canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}b{font:16px Georgia;letter-spacing:6px;color:#ffe1ab}b:before,b:after{content:"";display:inline-block;width:54px;height:1px;background:linear-gradient(90deg,transparent,#ffda96);vertical-align:middle;margin:0 15px}b:after{transform:rotate(180deg)}h1{margin:12px 0 0;font:normal clamp(29px,4.6svh,55px)/1.15 Georgia}em{display:block;font-size:2em;background:linear-gradient(165deg,#fffadd 25%,#f7c170 70%,#fff3cb);color:transparent;background-clip:text;filter:drop-shadow(0 0 20px #ffbb532e)}button{cursor:pointer;border:0;font:18px Arial;color:inherit}#tree{height:clamp(300px,50svh,610px);width:min(100%,530px);background:transparent}p{font:clamp(18px,2.5svh,24px)/1.7 Arial;margin:6px 0 17px;text-shadow:0 2px 6px #000}#letter{background:linear-gradient(120deg,#fff0c8,#edbd79);border-radius:40px;padding:13px 29px;color:#392016;box-shadow:0 4px 36px #ecac4c30}#letter:hover{filter:brightness(1.1)}dialog{background:#fff4db;color:#4d2922;padding:40px 28px 28px;border:5px double #c89555;width:min(90%,420px);border-radius:8px}dialog[open]{animation:enter .5s ease-out}dialog::backdrop{background:#03091cc9;backdrop-filter:blur(7px)}dialog p{text-shadow:none;line-height:1.95;font-size:19px}dialog button{background:transparent;color:#972b38}h2{font-size:31px;color:#972b38;margin:0 0 15px}@keyframes enter{from{opacity:0;transform:translateY(40px) rotate(-4deg)}}
+
+main{padding:clamp(26px,4svh,54px) 0;gap:0}
+b{font:16px Georgia;letter-spacing:7px;color:#ffe0a5}
+b:before,b:after{width:62px;vertical-align:5px}
+h1{font:italic clamp(27px,4svh,43px)/1.2 Georgia,serif;margin:14px 0 0;color:#fff8e8}
+em{font-size:clamp(72px,11svh,126px);line-height:1.07;letter-spacing:-.04em;padding:0 .18em .07em 0}
+#tree{height:clamp(263px,48svh,610px)}
+main p{margin:2px 0 18px;font:normal clamp(18px,2.45svh,24px)/1.6 Tahoma,Arial,sans-serif}
+#letter{display:flex;align-items:center;justify-content:center;gap:13px;min-height:52px;padding:0 33px;background:linear-gradient(110deg,#ffe9bc,#ffdaa0);border:1px solid #fff1cf;color:#422819;font:bold 16px Tahoma,Arial;box-shadow:0 0 0 4px #fac88113,0 6px 30px #0004;transition:.25s}
+#letter:hover{transform:translateY(-2px)}
+dialog{overflow:visible;width:min(88vw,440px);background:linear-gradient(145deg,#fffaf0,#fff1da);border:1px solid #f2cb89;border-radius:18px;padding:49px 28px 22px;color:#392821;box-shadow:0 25px 90px #0008}
+dialog:before{content:'♥';display:grid;place-items:center;position:absolute;top:-27px;left:calc(50% - 27px);height:54px;width:54px;border-radius:50%;background:radial-gradient(circle at 35% 20%,#ba4553,#74192c);color:#ffe7bf;font:26px Georgia;box-shadow:0 4px 9px #38101442,inset 0 0 0 4px #93273b,inset 0 0 0 5px #d57076}
+article{max-height:70svh;overflow:auto}
+dialog h2{font: bold 28px Tahoma,Arial;color:#852b3b}
+dialog p{font:18px/1.9 Tahoma,Arial;margin:12px auto}
+dialog strong{color:#852b3b;display:block;margin-top:18px;font: bold 20px/1.6 Tahoma,Arial}
+dialog button{position:absolute;top:9px;left:9px;width:44px;height:44px;font:26px Georgia;color:#795547;border-radius:50%}
+button:focus-visible{outline:2px solid #da9845;outline-offset:2px}
+@media(max-height:690px){main{padding:20px 0}#tree{height:42svh}em{font-size:64px}h1{margin-top:7px}}
+
+main:after{content:"";position:absolute;inset:12px;border:1px solid #f9da942b;border-radius:22px;pointer-events:none;mask-image:linear-gradient(black,transparent 30%,transparent 70%,black)}
+b{padding-left:7px}em{letter-spacing:-.025em}
+#letter{position:relative;overflow:hidden;min-width:210px;background:linear-gradient(115deg,#ffedc4,#efbc75);box-shadow:0 0 0 4px #f8ce8117,0 5px 28px #0005}
+#letter:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 32%,#fff9,transparent 68%);transform:translateX(-110%);animation:shine 6s 2s infinite}
+@keyframes shine{25%,100%{transform:translateX(110%)}}
+dialog{background:radial-gradient(ellipse at top,#24445d,#0b1c35 75%);border:1px solid #eaca90;color:#fff8ee;box-shadow:inset 0 0 0 6px #10263c,inset 0 0 0 7px #ecc78642,0 25px 100px #000a;padding:46px 30px 34px}
+dialog::backdrop{background:#020c1c99;backdrop-filter:blur(5px)}
+dialog:before{background:linear-gradient(145deg,#fff2c7,#dc9c51);color:#7c2431;box-shadow:0 0 0 5px #edcb8630,0 3px 16px #0005}
+dialog small{font:15px Georgia;letter-spacing:3px;color:#f5d39a}
+dialog h2{color:#ffe1a6;font-size:clamp(21px,5vw,26px);margin:16px 0}
+dialog p{font:normal clamp(16px,4.4vw,18px)/1.9 Arial;margin:12px auto;text-wrap:balance}
+dialog strong{color:#ffdaa0;font-size:18px}
+dialog strong:before{content:"";display:block;margin:18px auto;width:55%;height:1px;background:linear-gradient(90deg,transparent,#ecc67a,transparent)}
+dialog button{color:#ffebc6;top:12px;left:12px}
+@media(prefers-reduced-motion:reduce){#letter:after,dialog[open]{animation:none}}
+</style>
+<main><canvas></canvas><b>2027</b><h1 lang="en">Happy New Year<em>Nour</em></h1>
+<button id="tree" aria-label="افتحي رسالتك من النجمة"></button>
+<p dir="rtl">كل سنة وإنتِ نور عيني يا حبيبتي</p>
+<button id="letter" dir="rtl"><svg width="23" height="21" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true"><rect x="1" y="2" width="22" height="16" rx="3"/><path d="M2 4L12 11L22 4"/></svg>افتحي رسالتك</button></main>
+<dialog dir="rtl" aria-labelledby="greeting"><button autofocus aria-label="إغلاق الرسالة">×</button><article>
+<small dir="ltr">✧　2027　✧</small>
+<h2 id="greeting">كل سنة وإنتِ طيبة يا نور</h2>
+<p>دي أول سنة نبدأها سوا، وأنا مبسوط أوي إني بقولك السنة دي «يا خطيبتي».</p>
+<p>يا رب تكون سنة حلوة علينا إحنا الاتنين، نضحك فيها كتير ونفرح بكل حاجة بنحلم بيها، واحدة واحدة.</p>
+<strong>وعقبال سنين كتير سوا ♥</strong>
+</article></dialog>
+<script>
+const $=s=>document.querySelector(s),c=$('canvas'),ctx=c.getContext('2d'),tree=$('#tree'),d=$('dialog'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+tree.onclick=$('#letter').onclick=()=>d.showModal();d.onclick=e=>{if(e.target===d||e.target.tagName==='BUTTON')d.close()};
+let W,H,X,Y,S,base,seed=9;function r(){return (seed=seed*16807%2147483647)/2147483647}
+function dot(a,x,y,size,color){a.fillStyle=color;a.beginPath();a.arc(x,y,size,0,7);a.fill()}
+function glow(a,x,y,size){let f=a.createRadialGradient(x,y,0,x,y,size);f.addColorStop(0,'#fffad8');f.addColorStop(.16,'#ffca69af');f.addColorStop(1,'#ff8f1600');dot(a,x,y,size,f)}
+const spark=document.createElement('canvas');spark.width=spark.height=64;glow(spark.getContext('2d'),32,32,32);
+function resize(){
+seed=72;W=c.clientWidth;H=c.clientHeight;X=W/2;Y=tree.offsetTop;S=Math.min(tree.offsetHeight/400,W/340);Y+=(tree.offsetHeight-S*400)/2;
+const ratio=Math.min(devicePixelRatio,2);c.width=W*ratio;c.height=H*ratio;ctx.scale(ratio,ratio);base=c.cloneNode();let a=base.getContext('2d');a.scale(ratio,ratio);
+for(let i=0;i<W*.62;i++)dot(a,r()*W,r()*H,r()*1.25,'#fff9');
+for(let k=0;k<4;k++){
+a.fillStyle=['#243f5e','#142f4e','#0c203b','#050f24'][k];
+for(let x=-20;x<W+30;x+=3+k*4){
+let edge=Math.pow(Math.abs(x-X)/X,2),y=Y+S*(322+k*22)+Math.sin(x*.019+k)*12-edge*H*.19,h=(14+r()*54)*(1+edge*k);
+a.fillRect(x,y,18,H);for(let j=1;j<=6;j++){let z=y-h+j*h/6,w=h*j*.035;a.beginPath();a.moveTo(x,z-h*.39);a.lineTo(x-w,z);a.lineTo(x+w,z);a.fill()}
+}}
+a.translate(X,Y);a.scale(S,S);a.scale(1,.095);glow(a,0,3970,177);draw(performance.now())}
+let flakes=Array.from({length:145},()=>[r(),r(),r()*2+.4]),start=performance.now();
+function draw(t){
+ctx.clearRect(0,0,W,H);ctx.drawImage(base,0,0,W,H);let time=still?4:(t-start)/1000;
+for(let [x,y,z] of flakes)dot(ctx,x*W+8*Math.sin(time+y*20),(y*H+time*z*15)%H,z*.8,'#fff8');
+ctx.save();ctx.translate(X,Y);ctx.scale(S,S);seed=133;
+let end=Math.min(1,time/1.65);
+for(let i=0;i<3900*end;i++){
+let u=i/3900,angle=u*45,rad=138*u,wide=r(),x=Math.sin(angle)*rad,y=47+u*313;
+if(i%3===0){x=(r()*2-1)*rad;y+=r()*20}
+else{x+=(wide-.5)*(6+u*15);y+=(r()-.5)*9}
+let light=.6+.4*Math.sin(i+time*3);ctx.globalAlpha=light;
+if(i%17===0){let h=7+wide*12;ctx.drawImage(spark,x-h,y-h,h*2,h*2)}
+dot(ctx,x,y,.45+wide*1.45,i%5?'#fff4c1':'#ffad4d')
+}
+ctx.globalAlpha=1;ctx.translate(0,36);glow(ctx,0,0,48+6*Math.sin(time*3));ctx.fillStyle='#fffad9';ctx.beginPath();for(let i=0;i<16;i++){let f=i*Math.PI/8,v=i%2?6:i%4?16:31;ctx.lineTo(Math.cos(f)*v,Math.sin(f)*v)}ctx.fill();ctx.restore()}
+resize();window.onresize=resize;if(!still)requestAnimationFrame(function frame(t){draw(t);requestAnimationFrame(frame)})
+</script></html>
