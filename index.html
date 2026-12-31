@@ -256,19 +256,32 @@ a.globalCompositeOperation='source-over';a.globalAlpha=1;
 a.globalAlpha=.88;a.drawImage(shore,0,0,w,sea);a.globalAlpha=1;
 let m=mirror.getContext('2d');m.drawImage(sky,0,0,mirror.width,mirror.height,0,0,mirror.width,mirror.height);
 let depth=h-sea,water=a.createLinearGradient(0,sea,0,h);water.addColorStop(0,'#263552');water.addColorStop(.4,'#10213e');water.addColorStop(1,'#040b1d');a.fillStyle=water;a.fillRect(0,sea,w,depth);
+a.save();a.beginPath();a.rect(0,sea,w,depth);a.clip();
 for(let i=0;i<depth;i++){
-let p=i/depth,dx=(Math.sin(i*2.35+t*2)*5+Math.sin(i*.72-t*2.5)*6+Math.sin(i*8.1+t)*9)*(.14+p);
-a.globalAlpha=.71-.36*p;
-let sy=Math.max(0,(sea-1-sea*p**1.48*.98)*ratio);
-a.drawImage(mirror,0,sy,mirror.width,Math.min(mirror.height-sy,(1+p*5)*ratio),dx-24*p,sea+i,w+48*p,1.25)}
-a.globalCompositeOperation='lighter';a.fillStyle='#ffb757';
+let p=i/depth,z=Math.log1p(4*p),swell=Math.sin(z*29-t*3.7),chop=Math.sin(z*83-t*5.1+1.6*swell);
+let dx=(swell*7+chop*5+Math.sin(z*173+t*3)*4)*(.2+p);
+let sample=Math.max(0,Math.min(1,p+(swell*.021+chop*.009)*(.15+p)));
+let sy=Math.max(0,(sea-1-sea*sample**1.48*.98)*ratio);
+a.globalAlpha=(.76-.31*p)*(.84+.16*chop);
+a.drawImage(mirror,0,sy,mirror.width,Math.min(mirror.height-sy,(1+p*4)*ratio),dx-18*p-4,sea+i,w+36*p+8,1.25)}
+a.globalCompositeOperation='lighter';
 for(let [x,len,phase] of lamps){
-for(let j=0;j<30;j++){
-let q=j/30,p=q*q*(.14+len*.49),s=Math.sin(phase+j*7.43+t*2);
-a.globalAlpha=(.16+.09*s)*(1-q);
-a.fillRect(x+s*(1+p*16)-2,sea+p*depth,3+5*p+2*s,.9+p)}}
-a.fillStyle='#96c9ff';
-for(let [x,p,f,l] of waves){a.globalAlpha=.038+.032*Math.cos(t*2+f);a.fillRect(x+Math.sin(t+f)*6,sea+p*depth,2+l*p*29,.6+p)}
+a.fillStyle='#ffbc66';
+for(let j=0;j<26;j++){
+let q=j/26,p=q*q*(.17+len*.46),z=Math.log1p(4*p),s=Math.sin(z*29-t*3.7+x*.019),v=Math.sin(phase+j*4.2+t*3);
+a.globalAlpha=(.19+.11*v)*(1-q);
+a.fillRect(x+(v+s)*(.8+p*11)-2,sea+p*depth+(1+p*5)*s,3+6*p+2*v,.8+p)}}
+a.lineCap='round';
+for(let [x0,p0,f,l] of waves){
+let z=(p0+t*(.046+l*.012))%1,p=Math.expm1(z*1.61)/4;
+let phase=x0*.026+z*41-t*3.2+f;
+let x=x0+(6+14*p)*Math.sin(phase*.64),y=sea+depth*p+(1+4*p)*Math.sin(phase);
+let width=(4+32*l)*(.45+1.6*p),amp=(.3+2.1*p)*Math.cos(phase);
+a.globalAlpha=(.045+.19*l*l)*(.59+.41*Math.sin(f+t*2.3))*Math.min(1,z*12,(1-z)*10);
+a.strokeStyle=l>.85?'#c1e1ff':'#599adb';a.lineWidth=.55+1.15*p;
+a.beginPath();a.moveTo(x-width*.5,y);a.quadraticCurveTo(x,y+amp*2,x+width*.5,y+amp*.35);a.stroke()
+}
+a.restore();
 a.globalCompositeOperation='source-over';a.globalAlpha=1;
 if(t>7.36)words.style.opacity=1-smooth((t-7.36)/.66);
 let n=Math.min(3,Math.floor(t));if(n!==phase){phase=n;words.innerHTML=n<3?String(3-n):'<span>2027</span>Happy New Year<strong>Nour ♥</strong>';words.style.fontSize=n<3?'clamp(84px,18vw,145px)':'';words.animate([{opacity:0,transform:'translateY(-45%) scale(.84)'},{opacity:1,transform:'translateY(-50%) scale(1)'}],{duration:n<3?270:850})}
