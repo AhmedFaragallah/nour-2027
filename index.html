@@ -66,21 +66,32 @@ let edge=Math.pow(Math.abs(x-X)/X,2),y=Y+S*(322+k*22)+Math.sin(x*.019+k)*12-edge
 a.fillRect(x,y,18,H);for(let j=1;j<=6;j++){let z=y-h+j*h/6,w=h*j*.035;a.beginPath();a.moveTo(x,z-h*.39);a.lineTo(x-w,z);a.lineTo(x+w,z);a.fill()}
 }}
 a.translate(X,Y);a.scale(S,S);a.scale(1,.095);glow(a,0,3970,177);draw(performance.now())}
+let origins=null,backdrop=null;
+function smooth(v){v=Math.max(0,Math.min(1,v));return v*v*(3-2*v)}
 let flakes=Array.from({length:145},()=>[r(),r(),r()*2+.4]),start=performance.now();
 function draw(t){
 ctx.clearRect(0,0,W,H);ctx.drawImage(base,0,0,W,H);let time=still?4:(t-start)/1000;
 for(let [x,y,z] of flakes)dot(ctx,x*W+8*Math.sin(time+y*20),(y*H+time*z*15)%H,z*.8,'#fff8');
 ctx.save();ctx.translate(X,Y);ctx.scale(S,S);seed=133;
-let end=Math.min(1,time/1.65);
+let morph=!!origins,progress=smooth(time/1.95);
+if(morph&&progress>=1){origins=backdrop=null;morph=false}
+if(morph){ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1-smooth(time/1.35);ctx.drawImage(backdrop,0,0,c.width,c.height);ctx.restore()}
+let end=morph?1:Math.min(1,time/1.65);
 for(let i=0;i<3900*end;i++){
 let u=i/3900,angle=u*45,rad=138*u,wide=r(),x=Math.sin(angle)*rad,y=47+u*313;
 if(i%3===0){x=(r()*2-1)*rad;y+=r()*20}
 else{x+=(wide-.5)*(6+u*15);y+=(r()-.5)*9}
 let light=.6+.4*Math.sin(i+time*3);ctx.globalAlpha=light;
+if(morph){
+let [ox,oy,vx,vy]=origins[Math.floor(i/4)],p=smooth((time-.28*wide-.18*u)/1.46),arc=Math.sin(p*Math.PI);
+x+=(1-p)*((ox*W-X)/S-x)+arc*(vx*34+Math.sin(i)*17);
+y+=(1-p)*((oy*H-Y)/S-y)+arc*(vy*29-21);
+ctx.globalAlpha=light*(i%4===0?1:smooth(p*1.35));
+}
 if(i%17===0){let h=7+wide*12;ctx.drawImage(spark,x-h,y-h,h*2,h*2)}
 dot(ctx,x,y,.45+wide*1.45,i%5?'#fff4c1':'#ffad4d')
 }
-ctx.globalAlpha=1;ctx.translate(0,36);glow(ctx,0,0,48+6*Math.sin(time*3));ctx.fillStyle='#fffad9';ctx.beginPath();for(let i=0;i<16;i++){let f=i*Math.PI/8,v=i%2?6:i%4?16:31;ctx.lineTo(Math.cos(f)*v,Math.sin(f)*v)}ctx.fill();ctx.restore()}
+ctx.globalAlpha=morph?smooth((time-1.2)/.67):1;ctx.translate(0,36);glow(ctx,0,0,48+6*Math.sin(time*3));ctx.fillStyle='#fffad9';ctx.beginPath();for(let i=0;i<16;i++){let f=i*Math.PI/8,v=i%2?6:i%4?16:31;ctx.lineTo(Math.cos(f)*v,Math.sin(f)*v)}ctx.fill();ctx.restore()}
 </script><style>
 #show{position:fixed;inset:0;background:#030514;z-index:5;transition:opacity .9s;isolation:isolate}
 #show canvas{z-index:0}
@@ -149,7 +160,7 @@ ctx.globalAlpha=1;ctx.translate(0,36);glow(ctx,0,0,48+6*Math.sin(time*3));ctx.fi
 <section id="show"><canvas></canvas><div id="words">3</div><button id="skip">تخطّي المقدمة</button></section>
 <script>
 function reveal(){
-start=performance.now()+260;
+start=performance.now()+(origins?0:260);
 resize();window.onresize=resize;if(!still)requestAnimationFrame(function frame(t){draw(t);requestAnimationFrame(frame)})
 }
 (()=>{
@@ -167,7 +178,7 @@ function coast(w,h,y,d){
 let seed=2027,rand=()=>((seed=seed*16807%2147483647)/2147483647);
 shore=document.createElement('canvas');shore.width=sky.width;shore.height=Math.ceil(y*d);mirror=shore.cloneNode();
 let g=shore.getContext('2d');g.scale(d,d);lamps=[];
-let scale=Math.min(h/760,w/375,1.55);
+let scale=.51*Math.min(h/760,w/375,1.55);
 function poly(fill,...p){g.fillStyle=fill;g.beginPath();for(let j=0;j<p.length;j+=2)g.lineTo(p[j],p[j+1]);g.closePath();g.fill()}
 for(let k=0;k<3;k++){
 g.beginPath();g.moveTo(0,y);
@@ -189,8 +200,8 @@ poly(k?['#342237','#192540','#402938'][Math.floor(rand()*3)]:'#182039',x,base,x,
 poly('#070f21',x-3*z,top+z,mid,peak-3*z,x+width+3*z,top+z,x+width,top+4*z,mid,peak+3*z,x,top+4*z);
 poly(k?'#b9d1e4':'#677799',x-3*z,top+z,mid,peak-3*z,x+width+3*z,top+z,mid,peak);
 function pane(px,py){
-let lit=rand()>.23;
-if(lit){glow(g,px,py,9*z);if(k)lamps.push([px,rand(),rand()*5])}
+let lit=rand()>.47;
+if(lit){glow(g,px,py,7*z);if(k)lamps.push([px,rand(),rand()*5])}
 g.fillStyle=lit?(rand()<.6?'#ffbc63':'#fff0b6'):'#060f20';g.fillRect(px-2*z,py-3*z,4*z,6*z);
 g.fillStyle='#633c2b';g.fillRect(px-.3*z,py-3*z,.6*z,6*z);g.fillRect(px-2*z,py,4*z,.55*z)}
 pane(mid,top-4*z);
@@ -202,16 +213,28 @@ for(let x=3;x<w;x+=(18+rand()*27)*scale){glow(g,x,y-6*scale,8*scale);lamps.push(
 waves=Array.from({length:Math.floor(w*1.6)},()=>[rand()*w,rand(),rand()*6,rand()]);
 }
 let stars=Array.from({length:210},()=>[R(),R(),R()]);
-let shells=[[3,.5,.26,0],[3.48,.17,.41,1],[3.77,.84,.36,2],[4.4,.67,.19,3],[4.72,.32,.23,4],[5.25,.12,.48,0],[5.47,.9,.48,1],[5.96,.52,.24,2],[6.35,.25,.3,3],[6.6,.76,.31,0],[7,.5,.18,5],[7.28,.12,.38,5],[7.3,.88,.38,5]].map(([at,x,y,k])=>({at,x,y,k,pts:Array.from({length:210},(_,i)=>{
-let angle=i*2.4,speed=Math.sqrt(1-(i/105-1)**2)*(.73+R()*.36);return [Math.cos(angle)*speed,Math.sin(angle)*speed,1.1+R()*1.4,R()*9]})}));
+let shells=[[3,.5,.26,0],[3.48,.17,.41,1],[3.77,.84,.36,2],[4.4,.67,.19,3],[4.72,.32,.23,4],[5.25,.12,.48,0],[5.47,.9,.48,1],[5.96,.52,.24,2],[6.35,.25,.3,3],[6.6,.76,.31,0],[3.97,.37,.31,0],[5.62,.68,.37,3],[6.77,.44,.41,4],[7,.5,.25,5],[7.28,.12,.38,5],[7.3,.88,.38,5]].map(([at,x,y,k])=>({at,x,y,k,pts:Array.from({length:325},(_,i)=>{
+let angle=i*2.4,speed=Math.sqrt(1-(i/162.5-1)**2)*(.73+R()*.36);return [Math.cos(angle)*speed,Math.sin(angle)*speed,1.1+R()*1.4,R()*9]})}));
 let last=0,begin=performance.now(),phase=-1;
+function gather(){
+if(done)return;
+let w=box.clientWidth,h=box.clientHeight,u=Math.min(w*.445,h*.285);
+origins=[];backdrop=sky;
+for(let sh of shells.slice(-3)){
+let b=8.05-sh.at,l=u*(1-Math.exp(-2.5*b));
+for(let [vx,vy] of sh.pts)origins.push([sh.x+vx*l/w,sh.y+(vy*l+u*.21*b*b)/h,vx,vy])
+}
+box.style.transition='none';
+for(let el of card.children)if(el!==c)el.animate([{opacity:0},{opacity:0,offset:.46},{opacity:1}],{duration:1950});
+finish()
+}
 function play(now){
 if(done)return;
-let t=(now-begin)/1000;if(t>=9)return finish();
+let t=(now-begin)/1000;if(t>=8.05)return gather();
 requestAnimationFrame(play);if(now-last<25)return;last=now;
-const w=box.clientWidth,h=box.clientHeight,ratio=Math.min(1.6,devicePixelRatio),sea=Math.floor(h*.72),u=Math.min(w*.35,h*.23);
+const w=box.clientWidth,h=box.clientHeight,ratio=Math.min(1.6,devicePixelRatio),sea=Math.floor(h*.72),u=Math.min(w*.445,h*.285);
 if(sky.width!==Math.floor(w*ratio)||sky.height!==Math.floor(h*ratio)){sky.width=w*ratio;sky.height=h*ratio;a.scale(ratio,ratio)}
-let bg=a.createLinearGradient(0,0,0,sea);bg.addColorStop(0,'#020310');bg.addColorStop(.8,'#0b1228');bg.addColorStop(1,'#85506a');a.fillStyle=bg;a.fillRect(0,0,w,h);
+let bg=a.createLinearGradient(0,0,0,sea);bg.addColorStop(0,'#020310');bg.addColorStop(.8,'#0b1228');bg.addColorStop(1,'#523e5a');a.fillStyle=bg;a.fillRect(0,0,w,h);
 for(let [x,y,z] of stars)dot(a,x*w,y*sea,z,'#fff8');
 if(shoreKey!==w+','+h+','+ratio){shoreKey=w+','+h+','+ratio;coast(w,h,sea,ratio)}
 a.globalCompositeOperation='lighter';
@@ -230,7 +253,7 @@ a.stroke()
 }
 function dotHead(x,y){a.fillStyle='#fff6cf';a.fillRect(x-1,y-1,2,2)}
 a.globalCompositeOperation='source-over';a.globalAlpha=1;
-a.drawImage(shore,0,0,w,sea);
+a.globalAlpha=.88;a.drawImage(shore,0,0,w,sea);a.globalAlpha=1;
 let m=mirror.getContext('2d');m.drawImage(sky,0,0,mirror.width,mirror.height,0,0,mirror.width,mirror.height);
 let depth=h-sea,water=a.createLinearGradient(0,sea,0,h);water.addColorStop(0,'#263552');water.addColorStop(.4,'#10213e');water.addColorStop(1,'#040b1d');a.fillStyle=water;a.fillRect(0,sea,w,depth);
 for(let i=0;i<depth;i++){
@@ -242,11 +265,12 @@ a.globalCompositeOperation='lighter';a.fillStyle='#ffb757';
 for(let [x,len,phase] of lamps){
 for(let j=0;j<30;j++){
 let q=j/30,p=q*q*(.14+len*.49),s=Math.sin(phase+j*7.43+t*2);
-a.globalAlpha=(.24+.16*s)*(1-q);
+a.globalAlpha=(.16+.09*s)*(1-q);
 a.fillRect(x+s*(1+p*16)-2,sea+p*depth,3+5*p+2*s,.9+p)}}
 a.fillStyle='#96c9ff';
 for(let [x,p,f,l] of waves){a.globalAlpha=.038+.032*Math.cos(t*2+f);a.fillRect(x+Math.sin(t+f)*6,sea+p*depth,2+l*p*29,.6+p)}
 a.globalCompositeOperation='source-over';a.globalAlpha=1;
+if(t>7.36)words.style.opacity=1-smooth((t-7.36)/.66);
 let n=Math.min(3,Math.floor(t));if(n!==phase){phase=n;words.innerHTML=n<3?String(3-n):'<span>2027</span>Happy New Year<strong>Nour ♥</strong>';words.style.fontSize=n<3?'clamp(84px,18vw,145px)':'';words.animate([{opacity:0,transform:'translateY(-45%) scale(.84)'},{opacity:1,transform:'translateY(-50%) scale(1)'}],{duration:n<3?270:850})}
 }
 const music=$('#song'),sound=$('#sound');
