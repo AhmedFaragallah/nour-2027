@@ -40,7 +40,7 @@ dialog button{color:#ffebc6;top:12px;left:12px}
 <main><canvas></canvas><b>2027</b><h1 lang="en">Happy New Year<em>Nour</em></h1>
 <button id="tree" aria-label="افتحي رسالتك من النجمة"></button>
 <p dir="rtl">كل سنة وإنتِ نور عيني يا حبيبتي</p>
-<button id="letter" dir="rtl"><svg width="23" height="21" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true"><rect x="1" y="2" width="22" height="16" rx="3"/><path d="M2 4L12 11L22 4"/></svg>افتحي رسالتك</button></main>
+<button id="letter" dir="rtl"><svg width="23" height="21" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true"><rect x="1" y="2" width="22" height="16" rx="3"/><path d="M2 4L12 11L22 4"/></svg>افتحي رسالتك</button><button id="again" dir="rtl"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg>إعادة من الأول</button></main>
 <dialog dir="rtl" aria-labelledby="greeting"><button autofocus aria-label="إغلاق الرسالة">×</button><article>
 <small dir="ltr">✧　2027　✧</small>
 <h2 id="greeting">كل سنة وإنتِ طيبة يا نور</h2>
@@ -98,6 +98,9 @@ ctx.globalAlpha=morph?smooth((time-1.2)/.67):1;ctx.translate(0,36);glow(ctx,0,0,
 #words{position:absolute;top:44%;left:0;width:100%;transform:translateY(-50%);font:italic clamp(30px,8vw,68px) Georgia;color:#fff4d9;text-shadow:0 2px 12px #000,0 0 28px #000;pointer-events:none}
 #words span{display:block;font:16px Georgia;letter-spacing:9px;margin-bottom:10px}
 #words strong{display:block;font:italic 1.6em Georgia;color:#ffdc90}
+#again{display:flex;align-items:center;gap:8px;margin-top:7px;padding:0 16px;min-height:44px;background:transparent;color:#ffdfa6;font:16px Arial}
+#again:hover{color:white}
+@media(max-height:850px){#tree{height:clamp(210px,42svh,375px)}}
 #skip{position:absolute;right:20px;bottom:max(24px,env(safe-area-inset-bottom));padding:12px 20px;border:1px solid #fff5;border-radius:30px;background:#09142799;font-size:15px}
 </style>
 <style>
@@ -159,16 +162,16 @@ ctx.globalAlpha=morph?smooth((time-1.2)/.67):1;ctx.translate(0,36);glow(ctx,0,0,
 <button id="sound" aria-label="تشغيل الموسيقى">▷</button>
 <section id="show"><canvas></canvas><div id="words">3</div><button id="skip">تخطّي المقدمة</button></section>
 <script>
-function reveal(){
+let treeFrame;function reveal(){
 start=performance.now()+(origins?0:260);
-resize();window.onresize=resize;if(!still)requestAnimationFrame(function frame(t){draw(t);requestAnimationFrame(frame)})
+resize();window.onresize=resize;if(!still)treeFrame=requestAnimationFrame(function frame(t){draw(t);treeFrame=requestAnimationFrame(frame)})
 }
 (()=>{
 const box=$('#show'),sky=box.querySelector('canvas'),a=sky.getContext('2d'),words=$('#words'),card=$('main');
 card.inert=true;document.body.style.overflow='hidden';
-let done=false;
+let done=false,hideTimer,showFrame,runId=0;
 function finish(){
-if(done)return;done=true;card.inert=false;document.body.style.overflow='';reveal();box.style.opacity=0;box.style.pointerEvents='none';setTimeout(()=>box.remove(),still?0:950)
+if(done)return;done=true;card.inert=false;document.body.style.overflow='';reveal();box.style.opacity=0;box.style.pointerEvents='none';hideTimer=setTimeout(()=>box.remove(),still?0:950)
 }
 box.inert=true;$('#sound').hidden=true;
 $('#skip').onclick=finish;
@@ -231,7 +234,7 @@ finish()
 function play(now){
 if(done)return;
 let t=(now-begin)/1000;if(t>=8.05)return gather();
-requestAnimationFrame(play);if(now-last<25)return;last=now;
+showFrame=requestAnimationFrame(play);if(now-last<25)return;last=now;
 const w=box.clientWidth,h=box.clientHeight,ratio=Math.min(1.6,devicePixelRatio),sea=Math.floor(h*.72),u=Math.min(w*.445,h*.285);
 if(sky.width!==Math.floor(w*ratio)||sky.height!==Math.floor(h*ratio)){sky.width=w*ratio;sky.height=h*ratio;a.scale(ratio,ratio)}
 let bg=a.createLinearGradient(0,0,0,sea);bg.addColorStop(0,'#020310');bg.addColorStop(.8,'#0b1228');bg.addColorStop(1,'#523e5a');a.fillStyle=bg;a.fillRect(0,0,w,h);
@@ -291,10 +294,23 @@ function updateSound(){sound.textContent=music.paused?'▷':'Ⅱ';sound.setAttri
 function listen(){music.play().catch(updateSound)}
 music.onplay=music.onpause=updateSound;
 sound.onclick=()=>music.paused?listen():music.pause();
+$('#again').onclick=()=>{
+if(!done)return;
+runId++;clearTimeout(hideTimer);cancelAnimationFrame(treeFrame);cancelAnimationFrame(showFrame);
+window.onresize=null;origins=backdrop=null;
+for(let el of card.children)if(el!==c)el.getAnimations().forEach(anim=>anim.cancel());
+card.inert=true;document.body.style.overflow='hidden';window.scrollTo(0,0);
+done=false;last=0;phase=-1;words.textContent='3';words.style.cssText='font-size:clamp(84px,18vw,145px)';
+box.style.cssText='';box.inert=false;if(!box.isConnected)document.body.append(box);
+a.clearRect(0,0,sky.width,sky.height);music.currentTime=0;
+if(!music.paused)listen();
+begin=performance.now();if(still)finish();else showFrame=requestAnimationFrame(play);
+};
 $('#go').onclick=()=>{
+const id=++runId;
 listen();$('#openGift').remove();box.inert=false;sound.hidden=false;
 let started=false;
-function run(){if(started||done)return;started=true;begin=performance.now()-Math.min(400,music.currentTime*1000);if(still)finish();else requestAnimationFrame(play)}
+function run(){if(id!==runId||started||done)return;started=true;begin=performance.now()-Math.min(400,music.currentTime*1000);if(still)finish();else showFrame=requestAnimationFrame(play)}
 music.addEventListener('playing',run,{once:true});setTimeout(run,700)
 }
 })();
